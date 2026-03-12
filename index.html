@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <title>内蒙古农业大学工科楼303实验室智能管理系统 - 控制台</title>
+    <style>
+        /* --- 全局样式重置 --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+	</html>
+
+        body {
+            font-family: "Microsoft YaHei", "Helvetica Neue", Helvetica, "PingFang SC", "Hiragino Sans GB", "Heiti SC", "WenQuanYi Micro Hei", sans-serif;
+            background-color: #0f172a; /* 深蓝黑色背景，科技感 */
+            color: #e2e8f0; /* 浅灰蓝色文字 */
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        /* --- 顶部标题栏 --- */
+        header {
+            text-align: center;
+            padding: 20px;
+            border-bottom: 1px solid #334155;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            color: #60a5fa; /* 亮蓝色标题 */
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        header p {
+            color: #94a3b8; /* 辅助灰色文字 */
+            font-size: 14px;
+        }
+
+        /* --- 主体容器 --- */
+        .container {
+            display: grid;
+            grid-template-columns: 250px 1fr; /* 左侧菜单栏 + 右侧内容区 */
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* --- 侧边导航栏 --- */
+        .sidebar {
+            background: #1e293b;
+            border-radius: 8px;
+            padding: 10px 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.5);
+        }
+
+        .sidebar h3 {
+            padding: 10px 20px;
+            border-bottom: 1px solid #334155;
+            color: #f1f5f9;
+            font-weight: 400;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar li {
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: background 0.3s;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar li:hover {
+            background: #334155;
+            border-left: 3px solid #60a5fa;
+        }
+
+        /* --- 主内容区域 --- */
+        .main-content {
+            background: #1e293b;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.5);
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #334155;
+        }
+
+        .panel-header h2 {
+            color: #60a5fa;
+            font-size: 1.5rem;
+        }
+
+        /* --- 实验室状态卡片 --- */
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .status-card {
+            background: #334155;
+            border-radius: 6px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .status-card h3 {
+            font-size: 1rem;
+            margin-bottom: 10px;
+            color: #cbd5e1;
+        }
+
+        .status-card .value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #f87171; /* 默认红色，表示异常或注意 */
+        }
+
+        .status-card .ok {
+            color: #34d399; /* 绿色，表示正常 */
+        }
+
+        /* --- 操作按钮 --- */
+        .action-btn {
+            background: #60a5fa;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.2s;
+            margin-top: 10px;
+            width: 100%;
+        }
+
+        .action-btn:hover {
+            background: #3b82f6;
+        }
+
+        /* --- 底部信息 --- */
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            color: #64748b;
+            font-size: 12px;
+            border-top: 1px solid #334155;
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body style="color: black; background-image:url('./img/学校雪景.jpg'); background-size: cover; background-repeat: no-repeat;">
+    <header>
+        <h1 style="color: black; font-family: 'fangsong'; font-weight: bold; font-size: 40px;">
+            内蒙古农业大学工科楼303实验室智能管理系统 (LIS)
+        </h1>
+        <p style="color: black;">
+        </p>
+    </header>
+    <div class="container">
+        <!-- 左侧导航栏 -->
+        <aside class="sidebar">
+            <h3>导航菜单</h3>
+            <ul>
+                <!-- 修改：设置字体为白色，并加上超链接 -->
+                <li><a href="main_control.html" style="color: white; text-decoration: none;">🏠 用户登录</a></li>
+                <li><a href="device_management.html" style="color: white; text-decoration: none;">⚙️ 人员信息</a></li>
+                <li><a href="data_analysis.html" style="color: white; text-decoration: none;">📊 药品信息</a></li>
+                <li><a href="experiment_process.html" style="color: white; text-decoration: none;">🧪 设备信息</a></li>
+                <li><a href="alarm_log.html" style="color: white; text-decoration: none;">🔔 项目管理</a></li>
+                <li><a href="user_settings.html" style="color: white; text-decoration: none;">👤 安全日志</a></li>
+            </ul>
+        </aside>
+        <!-- 右侧主内容 -->
+        <main class="main-content">
+            <!-- 这里是主内容区域 -->
+			<div style="display: flex; gap: 0px;">
+			    <img src="./img/云集图1.jpg" alt="" width="500px" height="500px">
+			    <img src="./img/云集2.jpg" alt="" width="500px" height="500px">
+			</div>
+        </main>
+    </div>
+</body>
+
+          
